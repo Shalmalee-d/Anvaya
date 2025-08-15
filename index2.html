@@ -171,7 +171,7 @@
 }
 
 
-        /* Hidden original placeholders (kept) */
+        
         .festivals-container, .festivals-grid, .festival-card { display: none; }
 
         /* Festival Cards Page */
@@ -200,7 +200,7 @@
             gap: 2rem; max-width: 1200px; margin: 0 auto;
         }
 
-        /* ==== CHANGE #1: Festival cards with background images + overlay ==== */
+        
         .festival-card-new {
             position: relative;
             border-radius: 20px;
@@ -272,7 +272,7 @@
             font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #d4872a; margin-bottom: 1rem;
         }
 
-        /* ==== CHANGE #1b: Real food image area (JPG) ==== */
+        
         .festival-food-photo {
             width: 100%; height: 260px; object-fit: cover;
             border-radius: 15px; margin-bottom: 1rem;
@@ -281,7 +281,7 @@
         }
         .festival-food-description { color: #8b7355; line-height: 1.6; font-size: 1rem; }
 
-        /* Modal (Music/Game) */
+        
         .modal {
             display: none; position: fixed; inset: 0; z-index: 2000;
             background-color: rgba(0,0,0,0.7); backdrop-filter: blur(5px);
@@ -301,7 +301,7 @@
             font-family: 'Playfair Display', serif; color: #d4872a; margin-bottom: 1.5rem; font-size: 2rem;
         }
 
-        /* ==== CHANGE #3: Upcoming Festivals heading centered & styled ==== */
+       
         .upcoming-section { padding: 1rem 2rem 3rem; }
         .upcoming-section h2 {
             text-align: center;
@@ -402,7 +402,7 @@
         </div>
 
         <div class="festivals-cards-grid">
-            <!-- ==== CHANGE #1: Each card has a background image and overlay text ==== -->
+            
             <div class="festival-card-new" style="--bg:url('https://i.pinimg.com/1200x/20/66/fe/2066fefbecaa1dd7efb7acf659ffc09a.jpg')"
                  onclick="openFestivalDetail('ganesh')">
                 <div class="festival-card-inner">
@@ -491,7 +491,7 @@
                 <p class="box-description">Test your knowledge of Marathi festivals through our interactive guessing game. Challenge yourself and learn!</p>
             </div>
 
-            <!-- ==== CHANGE #2: Marathi Taste Buds as an animated circle ==== -->
+           
             <div class="content-box taste-buds-container taste-buds-box circle" onclick="openFestivalsPage()">
                 <span class="taste-buds-icon"></span>
                 <h3 class="taste-buds-title" style="font-weight:bold;color:#ff9800;">Marathi Taste Buds</h3>
@@ -500,7 +500,7 @@
         </div>
     </div>
 
-    <!-- ==== CHANGE #3: Centered Upcoming Festivals heading with Playfair + orange ==== -->
+    
     <section class="upcoming-section">
         <h2>Upcoming Marathi Festivals</h2>
         <div class="calendar">
@@ -554,8 +554,7 @@
             document.body.style.overflow = 'auto';
         }
 
-        // ==== CHANGE #1b: Festival foods with JPG image URLs ====
-        // Replace any of the imageUrl values with your own JPG links whenever you like.
+        
         const festivalDetails = {
             ganesh: {
                 emoji: "🐘",
