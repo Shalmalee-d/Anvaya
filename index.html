@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Añvaya — Heritage of Maharashtra</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700;6..96,900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #F6E9DE;        
+      --text: #2b1208;      
+      --accent: #E65A3B;    
+      --accent-dark: #c9482d;
+      --muted: #a45b48;     
+      --maxw: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin:0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, sans-serif;
+      line-height: 1.45;
+    }
+
+    .hero{
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .container{
+      width: 100%;
+      max-width: var(--maxw);
+      padding: clamp(24px, 4vw, 48px);
+      display: grid;
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+      gap: 20px;
+      position: relative;
+      z-index: 2; /* makes sure text is above circle */
+    }
+
+    .brand{
+      font-family: "Bodoni Moda", serif;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      font-weight: 900;
+      font-size: clamp(72px, 10vw, 120px);
+      margin-top: 12px;
+    }
+
+    .title{
+      font-family: "Bodoni Moda", serif;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.05;
+      font-size: clamp(28px, 3.6vw, 44px);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    .cta{
+      margin-top: 8px;
+      display: inline-block;
+      font-weight: 700;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: clamp(16px, 1.4vw, 20px);
+      letter-spacing: 0.04em;
+      transition: 0.15s ease;
+    }
+    .cta:hover{ background: var(--accent-dark); transform: translateY(-2px); }
+
+    .subtitle{
+      max-width: 780px;
+      color: var(--accent);
+      opacity: .95;
+      font-size: clamp(18px, 1.4vw, 22px);
+      margin: 4px auto 0;
+    }
+
+    /* Circle behind everything */
+    .circle-wrap{
+      position: absolute;
+      width: min(760px, 80vw);
+      aspect-ratio: 1 / 0.45;
+      overflow: visible;
+      pointer-events: none;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -30%);
+      z-index: 1; /* behind text */
+    }
+
+    .circle{
+      width: min(900px, 95vw);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(
+        120% 120% at 60% 30%, 
+        rgba(255,255,255,1), 
+        rgba(255,255,255,0.5) 40%, 
+        rgba(230,90,59,0.05) 70%, 
+        transparent 72%
+      );
+      opacity: 0.8; /* softer look */
+    }
+
+    
+  </style>
+</head>
+<body>
+    
+
+  <header class="hero">
+    <!-- Background Circle -->
+    <div class="circle-wrap" aria-hidden="true">
+      <div class="circle"></div>
+    </div>
+
+    <!-- Text Content -->
+    <div class="container">
+      <div class="brand">AÑVAYA</div>
+      <h1 class="title">Heritage of Maharashtra</h1>
+
+      <!-- Link to main page -->
+       
+
+      <button class="cta"  onclick="location.href='index2.html'">LET'S DIVE</button>
+
+     
+
+
+      <p class="subtitle">
+        Dive into the culture of Maharashtrian festivities and imagine yourself in it.
+      </p>
+    </div>
+  </header>
+
+</body>
+</html>
+
+

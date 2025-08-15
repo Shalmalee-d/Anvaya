@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Añvaya - Marathi Cultural Heritage</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: #faf9f7;
+        }
+
+        /* Splash Screen */
+        .splash-screen {
+            position: fixed; inset: 0;
+            width: 100vw; height: 100vh;
+            background: linear-gradient(135deg, #f4a261, #e9c46a, #f1c27d);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000; transition: opacity 0.8s ease-out;
+        }
+        .splash-screen.hidden { opacity: 0; pointer-events: none; }
+        .splash-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem; font-weight: 700; color: #fff;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Main Content */
+        .main-content {
+            opacity: 0; transition: opacity 1s ease-in; min-height: 100vh;
+            background:
+                linear-gradient(rgba(250,249,247,0.9), rgba(248,245,240,0.95)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><path d="M200,300 Q300,200 400,250 T600,300 Q700,350 800,300 Q900,250 1000,300 L1000,600 Q900,550 800,600 Q700,650 600,600 T400,550 Q300,600 200,550 Z" fill="%23f4a261" opacity="0.15"/><path d="M150,400 Q250,350 350,400 T550,450 Q650,500 750,450 Q850,400 950,450 L950,700 Q850,650 750,700 Q650,750 550,700 T350,650 Q250,700 150,650 Z" fill="%23e9c46a" opacity="0.1"/></svg>') no-repeat center center / cover fixed;
+        }
+        .main-content.show { opacity: 1; }
+/* ===== HEADER ===== */
+.header {
+    text-align: center;
+    padding: 4rem 2rem 2rem;
+    background: linear-gradient(rgba(244,162,97,0.1), transparent);
+}
+.header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: #d4872a;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 10px rgba(212,135,42,0.2);
+}
+.tagline {
+    font-size: 1.2rem;
+    color: #8b7355;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* ===== GRID LAYOUT ===== */
+.content-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 2rem;
+    padding: 3rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Left column: stack circles */
+.left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+/* Right column: normal content box */
+.right-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* ===== BOX STYLES ===== */
+.content-box {
+    background: rgba(250, 211, 211, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212,135,42,0.2);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(212,135,42,0.1);
+}
+.content-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(212,135,42,0.15);
+    border-color: rgba(231, 155, 62, 0.3);
+}
+.content-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    left: -100%;
+    background: linear-gradient(90deg, transparent, rgba(244,162,97,0.1), transparent);
+    transition: left 0.5s ease;
+}
+.content-box:hover::before {
+    left: 100%;
+}
+.box-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+.box-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #d4872a;
+    margin-bottom: 1rem;
+}
+.box-description {
+    color: #2b2824;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* ===== FLOATING CIRCLE BOXES ===== */
+
+
+.circle {
+    
+    border-radius: 25%;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float 6s ease-in-out infinite;
+    position: relative;
+}
+.circle::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(244,162,97,0.15), transparent 60%);
+    z-index: -1;
+    filter: blur(2px);
+}
+.circle:hover {
+    transform: translateY(-8px) rotate(-1deg);
+}
+
+/* Float animation */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+
+        /* Hidden original placeholders (kept) */
+        .festivals-container, .festivals-grid, .festival-card { display: none; }
+
+        /* Festival Cards Page */
+        .festivals-page {
+            display: none; position: fixed; inset: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #faf9f7, #f8f5f0);
+            z-index: 1500; overflow-y: auto; padding: 2rem;
+        }
+        .festivals-page.show { display: block; }
+        .festivals-header { text-align: center; margin-bottom: 3rem; position: relative; }
+        .back-button {
+            position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+            background: rgba(212,135,42,0.1);
+            border: 1px solid rgba(212,135,42,0.3); color: #d4872a;
+            padding: 0.8rem 1.5rem; border-radius: 25px; cursor: pointer; font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .back-button:hover { background: rgba(212,135,42,0.2); transform: translateY(-50%) translateX(-5px); }
+        .festivals-page-title {
+            font-family: 'Playfair Display', serif; font-size: 3rem; color: #d4872a; margin-bottom: 1rem;
+        }
+        .festivals-page-subtitle { color: #8b7355; font-size: 1.2rem; }
+
+        .festivals-cards-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; max-width: 1200px; margin: 0 auto;
+        }
+
+        /* ==== CHANGE #1: Festival cards with background images + overlay ==== */
+        .festival-card-new {
+            position: relative;
+            border-radius: 20px;
+            padding: 2rem;
+            height: 220px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, filter 0.3s ease;
+            box-shadow: 0 8px 25px rgba(212,135,42,0.12);
+            border: 1px solid rgba(212,135,42,0.25);
+            overflow: hidden;
+            display: flex; align-items: flex-end;
+            color: #fff;
+            background-size: cover; background-position: center;
+            background-image: var(--bg);
+        }
+        .festival-card-new::before {
+            /* gradient overlay for readability */
+            content: "";
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.0) 10%, rgba(0,0,0,0.55) 70%);
+            pointer-events: none;
+        }
+        .festival-card-new:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(212,135,42,0.25);
+            filter: saturate(1.05);
+            border-color: rgba(212,135,42,0.4);
+        }
+        .festival-card-inner {
+            position: relative; z-index: 1;
+        }
+        .festival-name-large {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem; color: #fff;
+            margin-bottom: 0.35rem; font-weight: 700;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+        }
+        .festival-preview {
+            color: #f6e9dc; font-size: 0.95rem; line-height: 1.5;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+        }
+
+        /* Detail Modal */
+        .festival-detail-modal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+            z-index: 2000; backdrop-filter: blur(5px);
+        }
+        .festival-detail-content {
+            background: linear-gradient(135deg, #faf9f7, #f8f5f0);
+            margin: 2% auto; border-radius: 20px; width: 90%; max-width: 800px;
+            max-height: 90vh; overflow-y: auto; position: relative;
+            border: 1px solid rgba(212,135,42,0.3);
+        }
+        .festival-detail-header {
+            padding: 2rem; text-align: center; border-bottom: 1px solid rgba(212,135,42,0.2); position: relative;
+        }
+        .festival-close {
+            position: absolute; top: 1rem; right: 1.5rem; font-size: 2rem; color: #d4872a;
+            cursor: pointer; transition: color 0.3s ease;
+        }
+        .festival-close:hover { color: #b8741f; }
+        .festival-detail-emoji { font-size: 5rem; margin-bottom: 1rem; }
+        .festival-detail-title {
+            font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #d4872a; margin-bottom: 0.5rem;
+        }
+        .festival-detail-body { padding: 2rem; }
+        .festival-food-section { margin-bottom: 2rem; }
+        .festival-food-title {
+            font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #d4872a; margin-bottom: 1rem;
+        }
+
+        /* ==== CHANGE #1b: Real food image area (JPG) ==== */
+        .festival-food-photo {
+            width: 100%; height: 260px; object-fit: cover;
+            border-radius: 15px; margin-bottom: 1rem;
+            border: 2px solid rgba(212,135,42,0.25);
+            box-shadow: 0 10px 30px rgba(212,135,42,0.12);
+        }
+        .festival-food-description { color: #8b7355; line-height: 1.6; font-size: 1rem; }
+
+        /* Modal (Music/Game) */
+        .modal {
+            display: none; position: fixed; inset: 0; z-index: 2000;
+            background-color: rgba(0,0,0,0.7); backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: linear-gradient(135deg, rgba(250,249,247,0.98), rgba(248,245,240,0.98));
+            margin: 5% auto; padding: 2rem; border-radius: 20px; width: 80%; max-width: 600px;
+            border: 1px solid rgba(212,135,42,0.3); position: relative;
+            box-shadow: 0 25px 50px rgba(212,135,42,0.2);
+        }
+        .close {
+            color: #d4872a; float: right; font-size: 2rem; font-weight: bold; cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .close:hover { color: #b8741f; }
+        .modal h2 {
+            font-family: 'Playfair Display', serif; color: #d4872a; margin-bottom: 1.5rem; font-size: 2rem;
+        }
+
+        /* ==== CHANGE #3: Upcoming Festivals heading centered & styled ==== */
+        .upcoming-section { padding: 1rem 2rem 3rem; }
+        .upcoming-section h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #d4872a;
+            margin-bottom: 0.75rem;
+        }
+        .calendar {
+            margin: 20px auto; max-width: 900px; background: #fff;
+            border-radius: 15px; padding: 10px;
+            box-shadow: 0 4px 8px rgba(238,131,131,0.1);
+        }
+
+        /* Music list (kept) */
+        .music-list { list-style: none; }
+        .music-item {
+            background: rgba(212,135,42,0.1); margin-bottom: 1rem; padding: 1rem;
+            border-radius: 10px; cursor: pointer; transition: all 0.3s ease; border: 1px solid transparent;
+        }
+        .music-item:hover {
+            background: rgba(212,135,42,0.2); border-color: rgba(212,135,42,0.3); transform: translateX(10px);
+        }
+        .music-title { color: #d4872a; font-weight: 600; margin-bottom: 0.5rem; }
+        .music-artist { color: #8b7355; font-size: 0.9rem; }
+
+        /* Game Styles (kept) */
+        .game-container { text-align: center; }
+        .game-question { margin-bottom: 2rem; }
+        .festival-image {
+            width: 200px; height: 150px; background: rgba(212,135,42,0.1);
+            border-radius: 15px; margin: 0 auto 1rem;
+            display: flex; align-items: center; justify-content: center; font-size: 4rem;
+            border: 2px solid rgba(212,135,42,0.2);
+        }
+        .game-hint { color: #8b7355; font-style: italic; margin-bottom: 1.5rem; line-height: 1.5; }
+        .game-options { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .game-option {
+            background: rgba(212,135,42,0.1); border: 2px solid rgba(212,135,42,0.2);
+            color: #8b7355; padding: 1rem; border-radius: 10px; cursor: pointer; transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .game-option:hover { background: rgba(212,135,42,0.2); transform: scale(1.05); border-color: rgba(212,135,42,0.4); }
+        .game-option.correct { background: rgba(168,196,113,0.2); border-color: #a8c471; color: #6a8a3a; }
+        .game-option.incorrect { background: rgba(214,134,123,0.2); border-color: #d6867b; color: #b85c4e; }
+        .game-score { color: #d4872a; font-size: 1.2rem; margin-bottom: 1rem; font-weight: 600; }
+        .next-question {
+            background: linear-gradient(135deg, #d4872a, #f4a261); color: white; border: none;
+            padding: 1rem 2rem; border-radius: 25px; cursor: pointer; font-size: 1rem; margin-top: 1rem;
+            transition: transform 0.3s ease; box-shadow: 0 5px 15px rgba(212,135,42,0.3);
+        }
+        .next-question:hover { transform: scale(1.05); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .splash-title { font-size: 4rem; }
+            .header h1 { font-size: 2.5rem; }
+            .content-grid {
+                grid-template-columns: 3fr; grid-template-rows: auto auto auto;
+                gap: 1.5rem; padding: 2rem 1rem;
+            }
+            .music-box { 
+                display: flex;
+                grid-column: 2; grid-row: 2; 
+                margin-left: auto;
+                
+            }
+            .game-box { 
+                display: flexbox;
+                grid-column: 1; grid-row: 1;
+                margin-right: auto;
+             }
+            .taste-buds-box { grid-column: 1; grid-row: 1; }
+            .festivals-cards-grid { grid-template-columns: 1fr; }
+            .modal-content { width: 95%; margin: 10% auto; padding: 1.5rem; }
+            .game-options { grid-template-columns: 1fr; }
+            .festivals-page-title { font-size: 2rem; }
+            .back-button { position: relative; transform: none; margin-bottom: 1rem; }
+            .festivals-header { text-align: left; }
+            .taste-buds-container.circle {
+                 max-width: 380px;
+                 }
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <h1 class="splash-title">Añvaya</h1>
+    </div>
+
+    <!-- Festivals Page -->
+    <div class="festivals-page" id="festivalsPage">
+        <div class="festivals-header">
+            <button class="back-button" onclick="closeFestivalsPage()">← Back to Home</button>
+            <h1 class="festivals-page-title">Marathi Taste Buds</h1>
+            <p class="festivals-page-subtitle">Discover the flavors that define Maharashtra's festive spirit</p>
+        </div>
+
+        <div class="festivals-cards-grid">
+            <!-- ==== CHANGE #1: Each card has a background image and overlay text ==== -->
+            <div class="festival-card-new" style="--bg:url('https://i.pinimg.com/1200x/20/66/fe/2066fefbecaa1dd7efb7acf659ffc09a.jpg')"
+                 onclick="openFestivalDetail('ganesh')">
+                <div class="festival-card-inner">
+                    <h3 class="festival-name-large">Ganesh Chaturthi</h3>
+                    <p class="festival-preview">Sweet delights for Lord Ganesha — Modak and more</p>
+                </div>
+            </div>
+
+            <div class="festival-card-new" style="--bg:url('https://i.pinimg.com/1200x/3e/ce/7a/3ece7ac041bd47ee1be13201ee8b03a3.jpg')"
+                 onclick="openFestivalDetail('gudi')">
+                <div class="festival-card-inner">
+                    <h3 class="festival-name-large">Gudi Padwa</h3>
+                    <p class="festival-preview">New Year with Puran Poli & creamy Shrikhand</p>
+                </div>
+            </div>
+
+            <div class="festival-card-new" style="--bg:url('https://i.pinimg.com/736x/e9/08/62/e908628b6526c4fd33e000b51e4f80d0.jpg')"
+                 onclick="openFestivalDetail('holi')">
+                <div class="festival-card-inner">
+                    <h3 class="festival-name-large">Holi</h3>
+                    <p class="festival-preview">Colors & flavors — Thandai and Gujiya</p>
+                </div>
+            </div>
+
+            <div class="festival-card-new" style="--bg:url('https://i.pinimg.com/1200x/93/dc/2b/93dc2be0396cc107d959e495c310c8f6.jpg')"
+                 onclick="openFestivalDetail('shiv')">
+                <div class="festival-card-inner">
+                    <h3 class="festival-name-large">Shiv Jayanti</h3>
+                    <p class="festival-preview">Simple, hearty Zunka Bhakar</p>
+                </div>
+            </div>
+
+            <div class="festival-card-new" style="--bg:url('https://i.pinimg.com/736x/71/d3/4e/71d34e37eb1b9b6d46006409939f3d8d.jpg')"
+                 onclick="openFestivalDetail('dahi')">
+                <div class="festival-card-inner">
+                    <h3 class="festival-name-large">Dahi Handi</h3>
+                    <p class="festival-preview">Makhan & milk-based sweets</p>
+                </div>
+            </div>
+
+            <div class="festival-card-new" style="--bg:url('https://i.pinimg.com/736x/dd/bc/99/ddbc990642a850bfb1f8e2fd46bda793.jpg')"
+                 onclick="openFestivalDetail('diwali')">
+                <div class="festival-card-inner">
+                    <h3 class="festival-name-large">Diwali</h3>
+                    <p class="festival-preview">Crispy Karanji & savory Chakli</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Festival Detail Modal -->
+    <div class="festival-detail-modal" id="festivalDetailModal">
+        <div class="festival-detail-content">
+            <div class="festival-detail-header">
+                <span class="festival-close" onclick="closeFestivalDetail()">&times;</span>
+                <div class="festival-detail-emoji" id="detailEmoji">🐘</div>
+                <h2 class="festival-detail-title" id="detailTitle">Ganesh Chaturthi</h2>
+            </div>
+            <div class="festival-detail-body" id="detailBody">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <header class="header">
+            <h1>Añvaya</h1>
+            <p class="tagline">Preserving the Soul of Maharashtra</p>
+        </header>
+
+        <div class="content-grid">
+            <!-- Music Box (kept as box, not circle) -->
+            <div class="content-box music-box">
+                <span class="box-icon"></span>
+                <h3 class="box-title">Marathi Melodies</h3>
+                <p class="box-description">Immerse yourself in the rich musical heritage of Maharashtra with traditional folk songs and classical compositions.</p>
+                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/album/6py7cQparrUL5BPvBmBwOm?utm_source=generator" width="100%" height="164" frameborder="5" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DWW8UKcWYfq9u?utm_source=generator&theme=0" width="100%" height="164" frameborder="5" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+
+            <!-- Game Box -->
+            <div class="content-box game-box" onclick="openGameModal()">
+                <span class="box-icon"></span>
+                <h3 class="box-title">Festival Quest</h3>
+                <p class="box-description">Test your knowledge of Marathi festivals through our interactive guessing game. Challenge yourself and learn!</p>
+            </div>
+
+            <!-- ==== CHANGE #2: Marathi Taste Buds as an animated circle ==== -->
+            <div class="content-box taste-buds-container taste-buds-box circle" onclick="openFestivalsPage()">
+                <span class="taste-buds-icon"></span>
+                <h3 class="taste-buds-title" style="font-weight:bold;color:#ff9800;">Marathi Taste Buds</h3>
+                <p class="taste-buds-description">Discover the delicious traditional foods and sweets that make Maharashtra's festivals truly special.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==== CHANGE #3: Centered Upcoming Festivals heading with Playfair + orange ==== -->
+    <section class="upcoming-section">
+        <h2>Upcoming Marathi Festivals</h2>
+        <div class="calendar">
+            <iframe src="https://calendar.google.com/calendar/embed?src=en.indian%23holiday%40group.v.calendar.google.com&ctz=Asia%2FKolkata"
+                style="border:0;" width="100%" height="400" frameborder="0" scrolling="no"></iframe>
+        </div>
+    </section>
+
+    <!-- Music Modal -->
+    <div id="musicModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('musicModal')">&times;</span>
+            <h2>Marathi Musical Heritage</h2>
+            <!-- Add any content you like -->
+        </div>
+    </div>
+
+    <!-- Game Modal -->
+    <div id="gameModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('gameModal')">&times;</span>
+            <h2>Festival Quest</h2>
+            <div class="game-container">
+                <div class="game-score">Score: <span id="score">0</span>/5</div>
+                <div class="game-question">
+                    <div class="festival-image" id="festivalImage">🎊</div>
+                    <div class="game-hint" id="gameHint">Loading...</div>
+                    <div class="game-options" id="gameOptions"></div>
+                </div>
+                <button class="next-question" id="nextButton" onclick="nextQuestion()" style="display: none;">Next Question</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Splash
+        window.addEventListener('load', function () {
+            setTimeout(() => {
+                document.getElementById('splashScreen').classList.add('hidden');
+                setTimeout(() => document.getElementById('mainContent').classList.add('show'), 400);
+            }, 2000);
+        });
+
+        // Page open/close
+        function openFestivalsPage() {
+            document.getElementById('festivalsPage').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeFestivalsPage() {
+            document.getElementById('festivalsPage').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // ==== CHANGE #1b: Festival foods with JPG image URLs ====
+        // Replace any of the imageUrl values with your own JPG links whenever you like.
+        const festivalDetails = {
+            ganesh: {
+                emoji: "🐘",
+                title: "Ganesh Chaturthi",
+                foods: [
+                    {
+                        name: "Ukadiche Modak",
+                        imageUrl: "https://i.pinimg.com/736x/3d/a4/56/3da456bee27ced71401ba380040d1514.jpg",
+                        description: "Steamed rice flour dumplings stuffed with coconut and jaggery (naivedya for Bappa). Soft, fragrant, and delicate."
+                    }
+                ]
+            },
+            gudi: {
+                emoji: "🚩",
+                title: "Gudi Padwa",
+                foods: [
+                    {
+                        name: "Puran Poli",
+                        imageUrl: "https://i.pinimg.com/1200x/ee/87/c6/ee87c622879c76616cfe26ab46d8c2c7.jpg",
+                        description: "Golden flatbread stuffed with chana dal & jaggery, served with ghee and warm milk."
+                    },
+                    {
+                        name: "Shrikhand",
+                        imageUrl: "https://i.pinimg.com/736x/36/4a/d3/364ad3eefcf32c1245b3a5961e96c2f9.jpg",
+                        description: "Hung-curd dessert, scented with cardamom & saffron — creamy, cool, festive."
+                    }
+                ]
+            },
+            holi: {
+                emoji: "🌈",
+                title: "Holi",
+                foods: [
+                    {
+                        name: "Thandai",
+                        imageUrl: "https://i.pinimg.com/736x/7a/ab/13/7aab13d4b2e1b540bdd53597d8aa00ef.jpg",
+                        description: "Milk and nut drink with fennel, cardamom, and rose — perfect for spring heat."
+                    },
+                    {
+                        name: "Gujiya",
+                        imageUrl: "https://i.pinimg.com/1200x/f6/db/7e/f6db7ee03341906e3bfff5d184df070b.jpg",
+                        description: "Crisp crescent dumplings filled with khoya and nuts — classic Holi mithai."
+                    }
+                ]
+            },
+            shiv: {
+                emoji: "⚔️",
+                title: "Shiv Jayanti",
+                foods: [
+                    {
+                        name: "Zunka Bhakar",
+                        imageUrl: "https://i.pinimg.com/736x/39/4d/9b/394d9bc90db492d2a4a5975ca311da0a.jpg",
+                        description: "Rustic gram-flour scramble (zunka) with spices, paired with millet bhakri."
+                    },
+                    {
+                        name: "Bhakri",
+                        imageUrl: "https://i.pinimg.com/1200x/6f/20/24/6f202455e4b6adb4481e29be2ab473df.jpg",
+                        description: "Hearty flatbread made of jowar/bajra — earthy and satisfying."
+                    }
+                ]
+            },
+            dahi: {
+                emoji: "🏺",
+                title: "Dahi Handi",
+                foods: [
+                    {
+                        name: "Fresh Makhan",
+                        imageUrl: "https://i.pinimg.com/736x/0c/7a/fb/0c7afb4cacfccbd4e9237ea3d7adf394.jpg",
+                        description: "White butter — Krishna’s favorite. Freshly churned and lightly sweet."
+                    },
+                    {
+                        name: "Peda / Milk Sweets",
+                        imageUrl: "https://i.pinimg.com/736x/d5/7a/bc/d57abc5ee16ab3ea2ed15d970a827ca6.jpg",
+                        description: "Milky pedas and barfis — rich, melt-in-mouth festive treats."
+                    }
+                ]
+            },
+            diwali: {
+                emoji: "🪔",
+                title: "Diwali",
+                foods: [
+                    {
+                        name: "Karanji",
+                        imageUrl: "https://i.pinimg.com/1200x/17/69/d5/1769d5ced9b70faa44a9b5d160958e71.jpg",
+                        description: "Coconut-jaggery filled pastry, deep-fried to golden crisp — a Diwali staple."
+                    },
+                    {
+                        name: "Chakli",
+                        imageUrl: "https://i.pinimg.com/1200x/42/01/5f/42015fb492f1c36c85bdfe8923f46193.jpg",
+                        description: "Spiral savory snack made from rice/gram flours and spices — crunchy and addictive."
+                    }
+                ]
+            }
+        };
+
+        function openFestivalDetail(key) {
+            const festival = festivalDetails[key];
+            if (!festival) return;
+
+            document.getElementById('detailEmoji').textContent = festival.emoji;
+            document.getElementById('detailTitle').textContent = festival.title;
+
+            const detailBody = document.getElementById('detailBody');
+            detailBody.innerHTML = '';
+
+            festival.foods.forEach(food => {
+                const foodSection = document.createElement('div');
+                foodSection.className = 'festival-food-section';
+                foodSection.innerHTML = `
+                    <h3 class="festival-food-title">${food.name}</h3>
+                    <img class="festival-food-photo" src="${food.imageUrl}" alt="${food.name} image (JPG)" />
+                    <p class="festival-food-description">${food.description}</p>
+                `;
+                detailBody.appendChild(foodSection);
+            });
+
+            document.getElementById('festivalDetailModal').style.display = 'block';
+        }
+        function closeFestivalDetail() {
+            document.getElementById('festivalDetailModal').style.display = 'none';
+        }
+
+        // Modals
+        function openMusicModal() { document.getElementById('musicModal').style.display = 'block'; }
+        function openGameModal() { document.getElementById('gameModal').style.display = 'block'; startGame(); }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+            if (id === 'gameModal') resetGame();
+        }
+
+        // Game
+        let currentQuestion = 0, score = 0;
+        let gameQuestions = [
+            { emoji: "🐘", hint: "Festival for the elephant-headed deity, huge in Maharashtra", correct: "Ganesh Chaturthi", options: ["Ganesh Chaturthi", "Gudi Padwa", "Diwali", "Navratri"] },
+            { emoji: "🚩", hint: "Marathi New Year with the iconic gudi flag", correct: "Gudi Padwa", options: ["Holi", "Gudi Padwa", "Makar Sankranti", "Akshaya Tritiya"] },
+            { emoji: "🌈", hint: "Festival of colors with gulal and water balloons", correct: "Holi", options: ["Rang Panchami", "Holi", "Dhulandi", "Kamadahan"] },
+            { emoji: "⚔️", hint: "Birth anniversary of the great Maratha king", correct: "Shiv Jayanti", options: ["Shiv Jayanti", "Maharashtra Din", "Sambhaji Jayanti", "Rajyabhishek Din"] },
+            { emoji: "🏺", hint: "Human pyramids for Krishna’s love of butter", correct: "Dahi Handi", options: ["Janmashtami", "Dahi Handi", "Govinda Festival", "Krishna Jayanti"] }
+        ];
+
+        function startGame() { currentQuestion = 0; score = 0; updateScore(); loadQuestion(); }
+        function loadQuestion() {
+            if (currentQuestion >= gameQuestions.length) { endGame(); return; }
+            const q = gameQuestions[currentQuestion];
+            document.getElementById('festivalImage').textContent = q.emoji;
+            document.getElementById('gameHint').textContent = q.hint;
+
+            const optionsContainer = document.getElementById('gameOptions');
+            optionsContainer.innerHTML = '';
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'game-option';
+                btn.textContent = opt;
+                btn.onclick = () => selectAnswer(opt, q.correct);
+                optionsContainer.appendChild(btn);
+            });
+            document.getElementById('nextButton').style.display = 'none';
+        }
+        function selectAnswer(selected, correct) {
+            const options = document.querySelectorAll('.game-option');
+            options.forEach(o => {
+                o.onclick = null;
+                if (o.textContent === correct) o.classList.add('correct');
+                else if (o.textContent === selected && selected !== correct) o.classList.add('incorrect');
+            });
+            if (selected === correct) { score++; updateScore(); }
+            document.getElementById('nextButton').style.display = 'block';
+        }
+        function nextQuestion() { currentQuestion++; loadQuestion(); }
+        function updateScore() { document.getElementById('score').textContent = score; }
+        function endGame() {
+            document.getElementById('festivalImage').textContent = '🏆';
+            document.getElementById('gameHint').textContent = `Game Complete! You scored ${score} out of ${gameQuestions.length}`;
+            document.getElementById('gameOptions').innerHTML = '<button class="next-question" onclick="startGame()">Play Again</button>';
+            document.getElementById('nextButton').style.display = 'none';
+        }
+        function resetGame() { currentQuestion = 0; score = 0; updateScore(); }
+
+        // Click outside to close
+        window.onclick = function (e) {
+            const musicModal = document.getElementById('musicModal');
+            const gameModal = document.getElementById('gameModal');
+            const festDetail = document.getElementById('festivalDetailModal');
+            if (e.target === musicModal) closeModal('musicModal');
+            if (e.target === gameModal) closeModal('gameModal');
+            if (e.target === festDetail) closeFestivalDetail();
+        };
+    </script>
+
+    <button id="musicBtn" onclick="document.getElementById('musicFrame').contentWindow.toggleMusic()" 
+    style="position:fixed;bottom:20px;right:20px;background-color:#ff9800;color:white;border:none;
+    padding:10px 15px;border-radius:50%;font-size:20px;cursor:pointer;
+    box-shadow:0 2px 5px rgba(0,0,0,0.3);">🎵</button>
+    
+    <iframe id="musicFrame" src="audioplayer.html" style="display:none;"></iframe>
+
+
+
+
+
+
+</body>
+</html>
